@@ -1,0 +1,44 @@
+package com.hilaleyn.vocabulary_api.entity;
+
+import jakarta.persistence.*;
+import jakarta.persistence.JoinColumn;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name="user_word_progress",uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"user_id", "word_id"})
+        //Composite Unique Constraint için çok önemli
+})
+public class UserWordProgress {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column
+    private int consecutiveCorrectAnswers;
+
+    @Column
+    private LocalDateTime lastStudiedAt;
+
+    @Column
+    private LocalDateTime nextStudyDate;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "word_id")
+    private Word word;
+}

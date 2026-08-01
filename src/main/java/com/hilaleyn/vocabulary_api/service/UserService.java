@@ -16,13 +16,13 @@ public class UserService {
     // hesaba kayıt olmak için
     public UserResponse registerUser(UserRequest request) {
         if(userRepository.existsByEmail(request.getEmail())){
-            throw new RuntimeException("This email address is already in use.");
+            throw new RuntimeException("This email address is already in use.");//exception handling çalışınca revize edicem.
         }
         User user = userMapper.toEntity(request);
         userRepository.save(user);
         return userMapper.toDto(user);
-        //başka bir sınıftan çağırdık ya metodu yani metot aynı sınıfın içinde değil ya neden class. yı unutuyorsun?
     }
+    //hesaba giriş yapmak için
 
 
 }

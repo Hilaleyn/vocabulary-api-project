@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface WordMeaningRepository extends JpaRepository <WordMeaning,Integer> {
+
 }

@@ -1,0 +1,32 @@
+package com.hilaleyn.vocabulary_api.service;
+
+import com.hilaleyn.vocabulary_api.dto.WordMeaningRequest;
+import com.hilaleyn.vocabulary_api.dto.WordMeaningResponse;
+import com.hilaleyn.vocabulary_api.entity.Word;
+import com.hilaleyn.vocabulary_api.entity.WordMeaning;
+import com.hilaleyn.vocabulary_api.mapper.WordMeaningMapper;
+import com.hilaleyn.vocabulary_api.repository.WordMeaningRepository;
+import com.hilaleyn.vocabulary_api.repository.WordRepository;
+import lombok.*;
+import org.springframework.stereotype.Service;
+
+
+@RequiredArgsConstructor
+@Service
+public class WordMeaningService {
+    private final WordMeaningRepository wordMeaningRepository;
+    private final WordRepository wordRepository;
+    private final WordMeaningMapper wordMeaningMapper;
+
+    public WordMeaningResponse saveWordMeaning(WordMeaningRequest request) {
+
+        Word word =wordRepository.findById(request.getWordId()).orElseThrow();//optional
+
+        WordMeaning wordMeaning = wordMeaningMapper.toEntity(request);
+        wordMeaning.setWord(word);
+        wordMeaningRepository.save(wordMeaning);
+        return wordMeaningMapper.toDto(wordMeaning); // bul çevir set et kaydet
+    }
+
+}
+

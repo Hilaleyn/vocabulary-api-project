@@ -20,7 +20,6 @@ public class UserRequest {
     @Size(min=3, max=25)
     private String username;
 
-
     @NotBlank
     @Email(message="Enter a valid email.")
     private String email;

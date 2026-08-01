@@ -21,8 +21,8 @@ public class WordMeaning {
     @Column
     private String englishDescription;
 
+
     @ManyToOne
     @JoinColumn(name = "word_id")
     private Word word;
-
 }

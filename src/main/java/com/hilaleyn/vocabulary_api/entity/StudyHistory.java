@@ -34,6 +34,9 @@ public class StudyHistory {
     @Column
     private LocalDateTime answeredAt;
 
+    @Column
+    private String givenAnswer;
+
     @Enumerated(EnumType.STRING)
     private StudyMode studyMode;
 

@@ -12,6 +12,7 @@ public class WordExampleMapper {
         WordExample wordExample = new WordExample();
         wordExample.setExampleSentence(request.getExampleSentence());
         wordExample.setExampleSentenceTranslate(request.getExampleSentenceTranslate());
+        wordExample.setExampleType(request.getExampleType());
         return wordExample;
     }
 
@@ -21,6 +22,7 @@ public class WordExampleMapper {
         response.setExampleSentence(wordExample.getExampleSentence());
         response.setExampleSentenceTranslate(wordExample.getExampleSentenceTranslate());
         response.setId(wordExample.getId());
+        response.setExampleType(wordExample.getExampleType());
         return response;
     }
 

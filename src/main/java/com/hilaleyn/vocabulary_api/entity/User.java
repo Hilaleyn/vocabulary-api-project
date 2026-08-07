@@ -31,6 +31,10 @@ public class User {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
+    @Column()
+    private int dailyGoal=20;
+    // ileride bu kısmı kullanıcıya seçtirebilirim ama İLERİDEEE
+
     @CreationTimestamp
     @Column(name="created_at", nullable = true)
     private LocalDateTime createdAt;

@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.entity;
 
+import com.hilaleyn.vocabulary_api.entity.enums.ExampleType;
 import jakarta.persistence.*;
 import jakarta.persistence.JoinColumn;
 import lombok.AllArgsConstructor;
@@ -23,6 +24,9 @@ public class WordExample {
 
     @Column
     private String exampleSentenceTranslate;
+
+    @Enumerated(EnumType.STRING)
+    private ExampleType exampleType;
 
     @ManyToOne
     @JoinColumn(name = "word_id")

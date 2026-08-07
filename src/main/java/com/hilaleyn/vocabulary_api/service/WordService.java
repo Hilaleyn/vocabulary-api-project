@@ -2,6 +2,8 @@ package com.hilaleyn.vocabulary_api.service;
 import com.hilaleyn.vocabulary_api.dto.WordRequest;
 import com.hilaleyn.vocabulary_api.dto.WordResponse;
 import com.hilaleyn.vocabulary_api.entity.Word;
+import com.hilaleyn.vocabulary_api.exception.MessageType;
+import com.hilaleyn.vocabulary_api.exception.ResourceAlreadyExistsException;
 import com.hilaleyn.vocabulary_api.mapper.WordMapper;
 import com.hilaleyn.vocabulary_api.repository.WordRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,13 +19,13 @@ public class WordService {
     private final WordMapper wordMapper;
 
     public WordResponse saveWord(WordRequest request) {
-        //harflerin hepsini küçük yapmak
+
         String editedWord = request.getEnglishWord().toLowerCase(Locale.ROOT).trim();
         request.setEnglishWord(editedWord);
 
         //aynı kelimeden var mı??
         if(wordRepository.existsByEnglishWord(request.getEnglishWord())){
-            throw new RuntimeException("This word is already registered in the system.");
+            throw new ResourceAlreadyExistsException(MessageType.WORD_ALREADY);
         }
 
         Word word = wordMapper.toEntity(request);

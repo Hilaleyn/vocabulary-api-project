@@ -16,7 +16,6 @@ import java.time.LocalDateTime;
 public class StudyHistoryRequest {
 
     private String sessionId;
-    private boolean isCorrect;
     private StudyMode studyMode;
     private int timeSpentSeconds;
     private int wordId;

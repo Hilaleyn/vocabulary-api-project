@@ -4,6 +4,8 @@ import com.hilaleyn.vocabulary_api.dto.WordMeaningRequest;
 import com.hilaleyn.vocabulary_api.dto.WordMeaningResponse;
 import com.hilaleyn.vocabulary_api.entity.Word;
 import com.hilaleyn.vocabulary_api.entity.WordMeaning;
+import com.hilaleyn.vocabulary_api.exception.MessageType;
+import com.hilaleyn.vocabulary_api.exception.ResourceNotFoundException;
 import com.hilaleyn.vocabulary_api.mapper.WordMeaningMapper;
 import com.hilaleyn.vocabulary_api.repository.WordMeaningRepository;
 import com.hilaleyn.vocabulary_api.repository.WordRepository;
@@ -20,7 +22,7 @@ public class WordMeaningService {
 
     public WordMeaningResponse saveWordMeaning(WordMeaningRequest request) {
 
-        Word word =wordRepository.findById(request.getWordId()).orElseThrow();//optional
+        Word word =wordRepository.findById(request.getWordId()).orElseThrow(() -> new ResourceNotFoundException(MessageType.WORD_NOT_FOUND));
 
         WordMeaning wordMeaning = wordMeaningMapper.toEntity(request);
         wordMeaning.setWord(word);

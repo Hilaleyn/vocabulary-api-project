@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 public class StudyHistoryMapper {
     public StudyHistory toEntity(StudyHistoryRequest request) {
         StudyHistory studyHistory = new StudyHistory();
-        studyHistory.setCorrect(request.isCorrect());
         studyHistory.setSessionId(request.getSessionId());
         studyHistory.setStudyMode(request.getStudyMode());
         studyHistory.setTimeSpentSeconds(request.getTimeSpentSeconds());

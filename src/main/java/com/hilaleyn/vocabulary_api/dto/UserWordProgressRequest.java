@@ -15,4 +15,5 @@ public class UserWordProgressRequest {
 
     private int wordId;
     private int userId;
+    private boolean isCorrect;
 }

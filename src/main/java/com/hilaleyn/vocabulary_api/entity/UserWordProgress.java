@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 
@@ -32,7 +33,7 @@ public class UserWordProgress {
     private LocalDateTime lastStudiedAt;
 
     @Column
-    private LocalDateTime nextStudyDate;
+    private LocalDate nextStudyDate;
 
     @ManyToOne
     @JoinColumn(name = "user_id")

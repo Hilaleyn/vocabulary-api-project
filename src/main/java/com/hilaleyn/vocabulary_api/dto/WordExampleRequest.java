@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.dto;
 
+import com.hilaleyn.vocabulary_api.entity.enums.ExampleType;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,5 +17,6 @@ public class WordExampleRequest {
     private String exampleSentence;
     @NotBlank
     private String exampleSentenceTranslate;
+    private ExampleType exampleType;
     private int wordId;
 }

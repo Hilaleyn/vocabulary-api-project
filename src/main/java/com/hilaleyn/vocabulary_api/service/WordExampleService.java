@@ -4,6 +4,8 @@ import com.hilaleyn.vocabulary_api.dto.WordExampleRequest;
 import com.hilaleyn.vocabulary_api.dto.WordExampleResponse;
 import com.hilaleyn.vocabulary_api.entity.Word;
 import com.hilaleyn.vocabulary_api.entity.WordExample;
+import com.hilaleyn.vocabulary_api.exception.MessageType;
+import com.hilaleyn.vocabulary_api.exception.ResourceNotFoundException;
 import com.hilaleyn.vocabulary_api.mapper.WordExampleMapper;
 import com.hilaleyn.vocabulary_api.repository.WordExampleRepository;
 import com.hilaleyn.vocabulary_api.repository.WordRepository;
@@ -20,7 +22,7 @@ public class WordExampleService {
 
     public WordExampleResponse saveWordExample(WordExampleRequest request) {
 
-       Word word = wordRepository.findById(request.getWordId()).orElseThrow();// word tablosundan alıyorum
+       Word word = wordRepository.findById(request.getWordId()).orElseThrow(()->new ResourceNotFoundException(MessageType.WORD_NOT_FOUND));
         WordExample wordExample = wordExampleMapper.toEntity(request);
         wordExample.setWord(word);
         wordExampleRepository.save(wordExample);

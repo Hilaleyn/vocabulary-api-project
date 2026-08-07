@@ -27,4 +27,5 @@ public class UserRequest {
     @NotBlank
     @Size(min=6, max=12)
     private String password;
+
 }

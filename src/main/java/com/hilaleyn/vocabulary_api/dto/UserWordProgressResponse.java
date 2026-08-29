@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.dto;
 
+import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,4 +20,5 @@ public class UserWordProgressResponse {
     private LocalDateTime lastStudiedAt;
 
     private LocalDate nextStudyDate;
+    private StudyMode selectMode;
 }

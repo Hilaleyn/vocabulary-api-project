@@ -15,9 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 public class SpacedRepetitionResponse {
 
-    private StudyMode studyMode;
-
     private int dailyGoal;
-    private List<Word> words;
+    private List<WordResponse> words;
 
 }

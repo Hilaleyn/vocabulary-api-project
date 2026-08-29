@@ -15,7 +15,6 @@ public class UserMapper {
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
         user.setPasswordHash(request.getPassword());
-        user.setRole(UserRole.USER);// herkes user olsun
        // BeanUtils.copyProperties(request, user); (kaynak, hedef) kolayı varmışş :( ama isimler aynıysa yapıyormuş dikkat
         // MapStruct da kullanılabilir
         return user;

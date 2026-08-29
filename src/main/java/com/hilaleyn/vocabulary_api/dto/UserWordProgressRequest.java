@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,5 +16,5 @@ public class UserWordProgressRequest {
 
     private int wordId;
     private int userId;
-    private boolean isCorrect;
+    private boolean correct;
 }

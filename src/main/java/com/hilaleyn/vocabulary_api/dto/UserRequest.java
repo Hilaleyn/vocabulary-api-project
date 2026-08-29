@@ -25,7 +25,7 @@ public class UserRequest {
     private String email;
 
     @NotBlank
-    @Size(min=6, max=12)
+    @Size(min=6, max=12, message = "Password must be 6–12 characters long.")
     private String password;
 
 }

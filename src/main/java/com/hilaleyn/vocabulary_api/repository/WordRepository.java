@@ -12,8 +12,7 @@ import java.util.List;
 @Repository
 public interface WordRepository extends JpaRepository <Word,Integer>  {
     boolean existsByEnglishWord(String EnglishWord);
-    @Query(value = "SELECT * FROM words WHERE Id NOT IN  (SELECT word_id FROM user_word_progress WHERE user_id = :userId)LIMIT:newWordCount ",nativeQuery = true)
-    List<Word> findWordsByUserId(int userId, int newWordCount);//
-
+    @Query(value = "SELECT * FROM words WHERE Id NOT IN  (SELECT word_id FROM user_word_progress WHERE user_id = :userId)LIMIT :newWordCount ",nativeQuery = true)
+    List<Word> findWordsByUserId(int userId, int newWordCount);//LIMIT:newWordCount böyle yazılmaması gerekiyormuş hatayı buradan alıyormuşum ????
 
 }

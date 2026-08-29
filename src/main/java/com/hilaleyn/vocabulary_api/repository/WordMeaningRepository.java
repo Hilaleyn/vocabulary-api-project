@@ -12,6 +12,6 @@ import java.util.Optional;
 public interface WordMeaningRepository extends JpaRepository <WordMeaning,Integer> {
     Optional<WordMeaning> findByWordId(Integer wordId);
     @Query(value ="SELECT * FROM word_meanings WHERE word_id != ?1 ORDER BY RANDOM() LIMIT 4", nativeQuery = true)
-    List<WordMeaning> findOptions(Integer word_id);
+    List<WordMeaning> findOptions(Integer word_id);//buraya index eklemem lazım sql çalışmam lazım unutmaaa
 
 }

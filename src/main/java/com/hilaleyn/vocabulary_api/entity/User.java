@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.hilaleyn.vocabulary_api.entity.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
@@ -38,7 +39,6 @@ public class User {
     @CreationTimestamp
     @Column(name="created_at", nullable = true)
     private LocalDateTime createdAt;
-
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<UserWordProgress> userWordProgress;
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)

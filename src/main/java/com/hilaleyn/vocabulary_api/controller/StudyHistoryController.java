@@ -25,7 +25,6 @@ public class StudyHistoryController {
     }
 
 
-
     @PostMapping("/save")
     public ResponseEntity<StudyHistoryResponse> saveStudyHistory(@Valid @RequestBody StudyHistoryRequest request) {
         StudyHistoryResponse response = studyHistoryService.saveStudyHistory(request);

@@ -8,6 +8,8 @@ import com.hilaleyn.vocabulary_api.exception.ResourceAlreadyExistsException;
 import com.hilaleyn.vocabulary_api.mapper.UserMapper;
 import com.hilaleyn.vocabulary_api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
 
@@ -16,26 +18,26 @@ import java.util.Optional;
 public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
-    // hesaba kayıt olmak için
+
     public UserResponse registerUser(UserRequest request) {
         if(userRepository.existsByEmail(request.getEmail())){
             throw new ResourceAlreadyExistsException(MessageType.EMAIL_ALREADY);
         }
         User user = userMapper.toEntity(request);
+        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         userRepository.save(user);
         return userMapper.toDto(user);
     }
-    //hesaba giriş yapmak için
 
 
 
-    // kullanıcı hesabını silmek istediği zaman
+    @PreAuthorize("#id == authentication.principal.id")
     public void deleteUser(Integer id) {
         Optional<User> user = userRepository.findById(id);
         if(user.isPresent()) {
-            userRepository.deleteById(id); //id deyip içine nesne get edemem
-        }//başka biri diğerinin hesabını silemez bu olayı security çalışınca halledicem.
+            userRepository.deleteById(id);
+        }
     }
-
 }

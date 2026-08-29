@@ -9,7 +9,7 @@ import com.hilaleyn.vocabulary_api.exception.ResourceNotFoundException;
 import com.hilaleyn.vocabulary_api.mapper.WordMeaningMapper;
 import com.hilaleyn.vocabulary_api.repository.WordMeaningRepository;
 import com.hilaleyn.vocabulary_api.repository.WordRepository;
-import lombok.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 

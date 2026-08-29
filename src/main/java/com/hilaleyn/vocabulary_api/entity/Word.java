@@ -16,7 +16,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "words")
+@Table(name = "words",indexes = {@Index(name = "index_proficiency_level", columnList = "proficiencyLevel"), @Index(name="index_part_of_speech", columnList = "partOfSpeech")})
+//hem profiency aynı olanlar hem de partofspeech aynı olanlar şıklarda gelsin karşısına sqle daha çok çalışıpvburayı entegre etmeyi unutuma
 public class Word {
 
     @Id

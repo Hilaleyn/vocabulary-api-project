@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.persistence.JoinColumn;
 import lombok.AllArgsConstructor;
@@ -34,6 +35,8 @@ public class UserWordProgress {
 
     @Column
     private LocalDate nextStudyDate;
+
+    private boolean learned=false;// başta bilmiyor çünkü
 
     @ManyToOne
     @JoinColumn(name = "user_id")

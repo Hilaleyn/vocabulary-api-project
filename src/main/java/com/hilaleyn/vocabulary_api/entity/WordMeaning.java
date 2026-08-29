@@ -1,5 +1,6 @@
 package com.hilaleyn.vocabulary_api.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 

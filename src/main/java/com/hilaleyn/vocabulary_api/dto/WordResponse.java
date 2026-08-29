@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -17,5 +19,7 @@ public class WordResponse {
     private String pronunciationUrl;
     private WordProficiencyLevel proficiencyLevel;
     private WordPartOfSpeech partOfSpeech;
+    private List<WordMeaningResponse> wordMeanings;
+    private List<WordExampleResponse> wordExamples;
 
 }

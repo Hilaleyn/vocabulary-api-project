@@ -1,25 +1,26 @@
-package com.hilaleyn.vocabulary_api.dto;
+package com.hilaleyn.vocabulary_api.dto.request;
 
 import com.hilaleyn.vocabulary_api.entity.enums.WordPartOfSpeech;
 import com.hilaleyn.vocabulary_api.entity.enums.WordProficiencyLevel;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.List;
-
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class WordResponse {
-    private int id;
+public class WordRequest {
+
+    @NotBlank
     private String englishWord;
+
     private String pronunciationUrl;
+
     private WordProficiencyLevel proficiencyLevel;
+
     private WordPartOfSpeech partOfSpeech;
-    private List<WordMeaningResponse> wordMeanings;
-    private List<WordExampleResponse> wordExamples;
 
 }

@@ -1,4 +1,4 @@
-package com.hilaleyn.vocabulary_api.dto;
+package com.hilaleyn.vocabulary_api.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

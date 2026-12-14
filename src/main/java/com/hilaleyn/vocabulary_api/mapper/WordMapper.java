@@ -1,12 +1,13 @@
 package com.hilaleyn.vocabulary_api.mapper;
 
-import com.hilaleyn.vocabulary_api.dto.WordRequest;
-import com.hilaleyn.vocabulary_api.dto.WordResponse;
+import com.hilaleyn.vocabulary_api.dto.request.WordRequest;
+import com.hilaleyn.vocabulary_api.dto.response.WordResponse;
 import com.hilaleyn.vocabulary_api.entity.Word;
 import com.hilaleyn.vocabulary_api.entity.enums.ExampleType;
-import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
 
 @RequiredArgsConstructor
 @Component
@@ -32,12 +33,12 @@ public class WordMapper {
         response.setPartOfSpeech(word.getPartOfSpeech());
         response.setPronunciationUrl(word.getPronunciationUrl());
         response.setProficiencyLevel(word.getProficiencyLevel());
-        response.setWordExamples(word.getWordExamples().stream().filter(exampleSentence-> exampleSentence.getExampleType()==ExampleType.STUDY_SENTENCE)
+        response.setWordExamples(word.getWordExamples()!= null ? word.getWordExamples().stream().filter(exampleSentence-> exampleSentence.getExampleType()==ExampleType.STUDY_SENTENCE)
                 .map(wordExampleMapper::toDto)
-                .toList());
-        response.setWordMeanings(word.getWordMeanings().stream()
+                .toList():new ArrayList<>());
+        response.setWordMeanings(word.getWordExamples()!= null ? word.getWordMeanings().stream()
                 .map(wordMeaningMapper::toDto)
-                .toList());
+                .toList():new ArrayList<>());
         return response;
     }
 

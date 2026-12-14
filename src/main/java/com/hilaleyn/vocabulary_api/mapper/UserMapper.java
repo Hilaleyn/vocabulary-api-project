@@ -1,9 +1,8 @@
 package com.hilaleyn.vocabulary_api.mapper;
 
-import com.hilaleyn.vocabulary_api.dto.UserRequest;
-import com.hilaleyn.vocabulary_api.dto.UserResponse;
+import com.hilaleyn.vocabulary_api.dto.request.UserRequest;
+import com.hilaleyn.vocabulary_api.dto.response.UserResponse;
 import com.hilaleyn.vocabulary_api.entity.User;
-import com.hilaleyn.vocabulary_api.entity.enums.UserRole;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -15,8 +14,7 @@ public class UserMapper {
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
         user.setPasswordHash(request.getPassword());
-       // BeanUtils.copyProperties(request, user); (kaynak, hedef) kolayı varmışş :( ama isimler aynıysa yapıyormuş dikkat
-        // MapStruct da kullanılabilir
+
         return user;
     }
 

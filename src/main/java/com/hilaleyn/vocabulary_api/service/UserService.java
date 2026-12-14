@@ -1,7 +1,8 @@
 package com.hilaleyn.vocabulary_api.service;
 
-import com.hilaleyn.vocabulary_api.dto.UserRequest;
-import com.hilaleyn.vocabulary_api.dto.UserResponse;
+
+import com.hilaleyn.vocabulary_api.dto.request.UserRequest;
+import com.hilaleyn.vocabulary_api.dto.response.UserResponse;
 import com.hilaleyn.vocabulary_api.entity.User;
 import com.hilaleyn.vocabulary_api.exception.MessageType;
 import com.hilaleyn.vocabulary_api.exception.ResourceAlreadyExistsException;

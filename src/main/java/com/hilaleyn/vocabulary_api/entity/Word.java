@@ -41,7 +41,7 @@ public class Word {
     private List<UserWordProgress> userWordProgress;
     @OneToMany(mappedBy = "word")
     private List<StudyHistory> studyHistory;
-    //bunlar cascade olmalı mı sonra düşünücem emin değilim şu an unutma yapmayı
+
     @OneToMany(mappedBy = "word",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<WordMeaning>wordMeanings;
     @OneToMany(mappedBy = "word",cascade = CascadeType.ALL,orphanRemoval = true)

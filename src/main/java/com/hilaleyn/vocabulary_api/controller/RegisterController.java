@@ -1,7 +1,7 @@
 package com.hilaleyn.vocabulary_api.controller;
 
-import com.hilaleyn.vocabulary_api.dto.UserRequest;
-import com.hilaleyn.vocabulary_api.dto.UserResponse;
+import com.hilaleyn.vocabulary_api.dto.request.UserRequest;
+import com.hilaleyn.vocabulary_api.dto.response.UserResponse;
 import com.hilaleyn.vocabulary_api.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

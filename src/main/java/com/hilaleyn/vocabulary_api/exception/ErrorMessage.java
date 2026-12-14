@@ -15,4 +15,5 @@ import java.time.LocalDateTime;
 public class ErrorMessage {
     private MessageType messageType;
     private LocalDateTime localDateTime;
+    private String message;
 }

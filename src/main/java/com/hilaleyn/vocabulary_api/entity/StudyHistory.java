@@ -1,9 +1,7 @@
 package com.hilaleyn.vocabulary_api.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
 import jakarta.persistence.*;
-import jakarta.persistence.JoinColumn;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,7 +45,6 @@ public class StudyHistory {
 
     @ManyToOne
     @JoinColumn(name = "word_id")
-    @JsonIgnore
     private Word word;
 
 }

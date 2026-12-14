@@ -1,6 +1,9 @@
 package com.hilaleyn.vocabulary_api.service;
 
-import com.hilaleyn.vocabulary_api.dto.*;
+import com.hilaleyn.vocabulary_api.dto.request.UserWordProgressRequest;
+import com.hilaleyn.vocabulary_api.dto.response.SpacedRepetitionResponse;
+import com.hilaleyn.vocabulary_api.dto.response.UserWordProgressResponse;
+import com.hilaleyn.vocabulary_api.dto.response.WordResponse;
 import com.hilaleyn.vocabulary_api.entity.User;
 import com.hilaleyn.vocabulary_api.entity.UserWordProgress;
 import com.hilaleyn.vocabulary_api.entity.Word;
@@ -9,7 +12,6 @@ import com.hilaleyn.vocabulary_api.exception.MessageType;
 import com.hilaleyn.vocabulary_api.exception.ResourceNotFoundException;
 import com.hilaleyn.vocabulary_api.mapper.UserWordProgressMapper;
 import com.hilaleyn.vocabulary_api.mapper.WordMapper;
-import com.hilaleyn.vocabulary_api.repository.StudyHistoryRepository;
 import com.hilaleyn.vocabulary_api.repository.UserRepository;
 import com.hilaleyn.vocabulary_api.repository.UserWordProgressRepository;
 import com.hilaleyn.vocabulary_api.repository.WordRepository;
@@ -30,7 +32,6 @@ public class UserWordProgressService {
     private final UserRepository userRepository;
     private final WordRepository wordRepository;
     private final WordMapper wordMapper;
-    private final StudyHistoryRepository studyHistoryRepository;
 
     private final int MAX_LIMIT= 50;
 
@@ -71,6 +72,7 @@ public class UserWordProgressService {
 
         SpacedRepetitionResponse response=new SpacedRepetitionResponse();
         response.setDailyGoal(dailyGoal);
+
         List<WordResponse> dtoResponse = new ArrayList<>();
 
         for(int i=0; i <combinationWord.size(); i++) {
@@ -89,13 +91,11 @@ public class UserWordProgressService {
         User user = userRepository.findById(request.getUserId()).orElseThrow(() -> new ResourceNotFoundException(MessageType.USER_NOT_FOUND));
 
         Optional<UserWordProgress> progress =  userWordProgressRepository.findByUserIdAndWordId(user.getId(), word.getId());
-        // UserWordProgress userWordProgress = new UserWordProgress();//çalışıp çalışmadığını kontrol
-        //ettikten sonra neden yeni kayıt??? neden
+
         UserWordProgress userWordProgress = progress.orElse(new UserWordProgress());
 
         userWordProgress.setLastStudiedAt(LocalDateTime.now());
         int consecutiveCorrectAnswers = userWordProgress.getConsecutiveCorrectAnswers();
-
 
 
         LocalDate now =LocalDate.now();
@@ -133,7 +133,7 @@ public class UserWordProgressService {
             }
 
         }
-        else if(consecutiveCorrectAnswers==2) {//BU KISIMLARA BİR DAHA BAK MANTIĞINI TAM KURAMADIM GİBİ HATA DA OLABİLİR sakin kafayla bakk
+        else if(consecutiveCorrectAnswers==2) {
             if(isCorrect){
                 userWordProgress.setLearned(true);
             }
@@ -143,7 +143,6 @@ public class UserWordProgressService {
                 selectMode=StudyMode.TEST;
             }
         }
-
 
         userWordProgress.setLastStudiedAt(LocalDateTime.now());
         userWordProgress.setConsecutiveCorrectAnswers(consecutiveCorrectAnswers);

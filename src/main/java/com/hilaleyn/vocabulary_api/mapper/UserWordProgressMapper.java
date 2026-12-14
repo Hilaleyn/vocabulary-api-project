@@ -1,10 +1,9 @@
 package com.hilaleyn.vocabulary_api.mapper;
 
-import com.hilaleyn.vocabulary_api.dto.UserWordProgressRequest;
-import com.hilaleyn.vocabulary_api.dto.UserWordProgressResponse;
+import com.hilaleyn.vocabulary_api.dto.request.UserWordProgressRequest;
+import com.hilaleyn.vocabulary_api.dto.response.UserWordProgressResponse;
 import com.hilaleyn.vocabulary_api.entity.UserWordProgress;
 import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
-import com.hilaleyn.vocabulary_api.service.StudyHistoryService;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,8 +1,8 @@
 package com.hilaleyn.vocabulary_api.controller;
 
 
-import com.hilaleyn.vocabulary_api.dto.WordRequest;
-import com.hilaleyn.vocabulary_api.dto.WordResponse;
+import com.hilaleyn.vocabulary_api.dto.request.WordRequest;
+import com.hilaleyn.vocabulary_api.dto.response.WordResponse;
 import com.hilaleyn.vocabulary_api.service.WordService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

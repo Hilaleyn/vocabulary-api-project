@@ -1,5 +1,6 @@
-package com.hilaleyn.vocabulary_api.dto;
+package com.hilaleyn.vocabulary_api.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,10 +10,13 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class WordMeaningResponse {
+public class WordMeaningRequest {
 
-    private int id;
+    @NotBlank
     private String turkishMeaning;
+    @NotBlank
     private String englishDescription;
+
+    private int wordId; //unutma
 
 }

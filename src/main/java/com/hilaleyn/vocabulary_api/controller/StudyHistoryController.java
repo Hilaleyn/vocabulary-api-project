@@ -1,8 +1,8 @@
 package com.hilaleyn.vocabulary_api.controller;
 
-import com.hilaleyn.vocabulary_api.dto.QuestionResponse;
-import com.hilaleyn.vocabulary_api.dto.StudyHistoryRequest;
-import com.hilaleyn.vocabulary_api.dto.StudyHistoryResponse;
+import com.hilaleyn.vocabulary_api.dto.response.QuestionResponse;
+import com.hilaleyn.vocabulary_api.dto.request.StudyHistoryRequest;
+import com.hilaleyn.vocabulary_api.dto.response.StudyHistoryResponse;
 import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
 import com.hilaleyn.vocabulary_api.service.StudyHistoryService;
 import jakarta.validation.Valid;

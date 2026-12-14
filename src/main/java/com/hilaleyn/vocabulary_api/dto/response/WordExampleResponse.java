@@ -1,7 +1,6 @@
-package com.hilaleyn.vocabulary_api.dto;
+package com.hilaleyn.vocabulary_api.dto.response;
 
 import com.hilaleyn.vocabulary_api.entity.enums.ExampleType;
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

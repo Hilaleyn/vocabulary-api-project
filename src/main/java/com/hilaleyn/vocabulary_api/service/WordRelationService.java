@@ -1,8 +1,8 @@
 package com.hilaleyn.vocabulary_api.service;
 
 
-import com.hilaleyn.vocabulary_api.dto.WordRelationRequest;
-import com.hilaleyn.vocabulary_api.dto.WordRelationResponse;
+import com.hilaleyn.vocabulary_api.dto.request.WordRelationRequest;
+import com.hilaleyn.vocabulary_api.dto.response.WordRelationResponse;
 import com.hilaleyn.vocabulary_api.entity.Word;
 import com.hilaleyn.vocabulary_api.entity.WordRelation;
 import com.hilaleyn.vocabulary_api.exception.MessageType;

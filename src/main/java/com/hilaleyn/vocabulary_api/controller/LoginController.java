@@ -1,6 +1,6 @@
 package com.hilaleyn.vocabulary_api.controller;
 
-import com.hilaleyn.vocabulary_api.dto.LoginRequest;
+import com.hilaleyn.vocabulary_api.dto.request.LoginRequest;
 import com.hilaleyn.vocabulary_api.security.JwtService;
 import com.hilaleyn.vocabulary_api.security.MyUserDetailsService;
 import jakarta.validation.Valid;
@@ -54,7 +54,7 @@ public class LoginController {
         }
         catch (Exception exception) {
             exception.printStackTrace();
-            return ResponseEntity.badRequest().body("Hata detayı: " + exception.getMessage());
+            return ResponseEntity.badRequest().body("Hata detayı:" + exception.getMessage());
         }
     }
 }

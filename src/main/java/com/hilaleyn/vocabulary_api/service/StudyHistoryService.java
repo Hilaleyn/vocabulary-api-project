@@ -1,9 +1,9 @@
 package com.hilaleyn.vocabulary_api.service;
 
-import com.hilaleyn.vocabulary_api.dto.QuestionResponse;
-import com.hilaleyn.vocabulary_api.dto.StudyHistoryRequest;
-import com.hilaleyn.vocabulary_api.dto.StudyHistoryResponse;
-import com.hilaleyn.vocabulary_api.dto.UserWordProgressRequest;
+import com.hilaleyn.vocabulary_api.dto.response.QuestionResponse;
+import com.hilaleyn.vocabulary_api.dto.request.StudyHistoryRequest;
+import com.hilaleyn.vocabulary_api.dto.response.StudyHistoryResponse;
+import com.hilaleyn.vocabulary_api.dto.request.UserWordProgressRequest;
 import com.hilaleyn.vocabulary_api.entity.*;
 import com.hilaleyn.vocabulary_api.entity.enums.ExampleType;
 import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
@@ -13,6 +13,8 @@ import com.hilaleyn.vocabulary_api.mapper.StudyHistoryMapper;
 import com.hilaleyn.vocabulary_api.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -35,7 +37,7 @@ public class StudyHistoryService {
             WordExample wordExample = wordExampleRepository.findByExampleTypeAndWordId(ExampleType.QUIZ_SENTENCE, wordId).orElseThrow(()-> new ResourceNotFoundException(MessageType.WORD_NOT_FOUND));
             String sentence = wordExample.getExampleSentence();
             String sentenceQuestion = sentence.replace("{{"+wordExample.getWord().getEnglishWord() +"}}", "_____");
-            //tabi o kelime cümlede direkt öyle kullanılmışsa bu mantık oluyor da çekimli kullanılmışsa olmuyor....sonra bir daha bak buraya :(
+
             QuestionResponse response = new QuestionResponse();
 
 
@@ -65,7 +67,6 @@ public class StudyHistoryService {
             response.setWordId(wordId);
             response.setStudyMode(studyMode);
             response.setQuestionText(wordMeaning.getWord().getEnglishWord());
-            //test kısmına tekrar dön bak hala doğruluğuna emin değilim
 
             return response;
         }
@@ -73,7 +74,7 @@ public class StudyHistoryService {
         return new QuestionResponse();
     }
 
-
+    @Transactional
     public StudyHistoryResponse saveStudyHistory(StudyHistoryRequest request) {
         Word word = wordRepository.findById(request.getWordId()).orElseThrow(()-> new ResourceNotFoundException(MessageType.WORD_NOT_FOUND));
         User user = userRepository.findById(request.getUserId()).orElseThrow(()-> new ResourceNotFoundException(MessageType.USER_NOT_FOUND));
@@ -89,7 +90,7 @@ public class StudyHistoryService {
         boolean answerCorrect= false;
 
         if (request.getStudyMode()==StudyMode.FILL_IN_THE_BLANK) {
-            if(studyGivenAnswer.equals(word.getEnglishWord().toLowerCase(Locale.ROOT).trim())) {//stringte == yapamıyorduk ya hani
+            if(studyGivenAnswer.equals(word.getEnglishWord().toLowerCase(Locale.ROOT).trim())) {
                 answerCorrect=true;
 
             }

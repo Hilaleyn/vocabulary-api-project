@@ -1,7 +1,7 @@
 package com.hilaleyn.vocabulary_api.mapper;
 
-import com.hilaleyn.vocabulary_api.dto.WordRelationRequest;
-import com.hilaleyn.vocabulary_api.dto.WordRelationResponse;
+import com.hilaleyn.vocabulary_api.dto.request.WordRelationRequest;
+import com.hilaleyn.vocabulary_api.dto.response.WordRelationResponse;
 import com.hilaleyn.vocabulary_api.entity.WordRelation;
 import org.springframework.stereotype.Component;
 

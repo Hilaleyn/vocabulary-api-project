@@ -1,4 +1,4 @@
-package com.hilaleyn.vocabulary_api.dto;
+package com.hilaleyn.vocabulary_api.dto.request;
 
 import com.hilaleyn.vocabulary_api.entity.enums.ExampleType;
 import jakarta.validation.constraints.NotBlank;

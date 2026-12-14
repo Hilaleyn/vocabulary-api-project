@@ -1,7 +1,7 @@
 package com.hilaleyn.vocabulary_api.mapper;
 
-import com.hilaleyn.vocabulary_api.dto.WordMeaningRequest;
-import com.hilaleyn.vocabulary_api.dto.WordMeaningResponse;
+import com.hilaleyn.vocabulary_api.dto.request.WordMeaningRequest;
+import com.hilaleyn.vocabulary_api.dto.response.WordMeaningResponse;
 import com.hilaleyn.vocabulary_api.entity.WordMeaning;
 import org.springframework.stereotype.Component;
 

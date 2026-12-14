@@ -1,7 +1,7 @@
 package com.hilaleyn.vocabulary_api.service;
 
-import com.hilaleyn.vocabulary_api.dto.WordExampleRequest;
-import com.hilaleyn.vocabulary_api.dto.WordExampleResponse;
+import com.hilaleyn.vocabulary_api.dto.request.WordExampleRequest;
+import com.hilaleyn.vocabulary_api.dto.response.WordExampleResponse;
 import com.hilaleyn.vocabulary_api.entity.Word;
 import com.hilaleyn.vocabulary_api.entity.WordExample;
 import com.hilaleyn.vocabulary_api.exception.MessageType;

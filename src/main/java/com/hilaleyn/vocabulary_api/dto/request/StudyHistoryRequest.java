@@ -1,12 +1,10 @@
-package com.hilaleyn.vocabulary_api.dto;
+package com.hilaleyn.vocabulary_api.dto.request;
 
 import com.hilaleyn.vocabulary_api.entity.enums.StudyMode;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -20,5 +18,5 @@ public class StudyHistoryRequest {
     private int timeSpentSeconds;
     private int wordId;
     private int userId;
-    private String givenAnswer; // şu kelimeye şu cevabı vermiştin ama doğrusu şu şu kelime olacak diyilebilir
+    private String givenAnswer;
 }

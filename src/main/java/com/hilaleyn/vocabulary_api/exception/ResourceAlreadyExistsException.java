@@ -11,5 +11,3 @@ public class ResourceAlreadyExistsException extends RuntimeException {
         this.messageType=messageType;
     }
 }
-
-

@@ -1,7 +1,7 @@
 package com.hilaleyn.vocabulary_api.mapper;
 
-import com.hilaleyn.vocabulary_api.dto.StudyHistoryRequest;
-import com.hilaleyn.vocabulary_api.dto.StudyHistoryResponse;
+import com.hilaleyn.vocabulary_api.dto.request.StudyHistoryRequest;
+import com.hilaleyn.vocabulary_api.dto.response.StudyHistoryResponse;
 import com.hilaleyn.vocabulary_api.entity.StudyHistory;
 import org.springframework.stereotype.Component;
 

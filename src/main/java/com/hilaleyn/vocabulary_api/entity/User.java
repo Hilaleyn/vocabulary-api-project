@@ -1,13 +1,16 @@
 package com.hilaleyn.vocabulary_api.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.hilaleyn.vocabulary_api.entity.enums.UserRole;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -30,15 +33,15 @@ public class User {
     private String passwordHash;
 
     @Enumerated(EnumType.STRING)
-    private UserRole role;
+    private UserRole role=UserRole.USER;
 
     @Column()
     private int dailyGoal=20;
-    // ileride bu kısmı kullanıcıya seçtirebilirim ama İLERİDEEE
 
     @CreationTimestamp
     @Column(name="created_at", nullable = true)
     private LocalDateTime createdAt;
+
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<UserWordProgress> userWordProgress;
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)

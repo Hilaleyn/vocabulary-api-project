@@ -20,9 +20,8 @@ public class SwaggerConfig {
                         .title("Vocabulary API Dokümantasyonu")
                         .version("1.0")
                         .description("Kelime öğrenme platformu için REST API endpoint'leri."))
-                // Tüm endpoint'lere güvenlik zorunluluğu ekler
+
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
-                // Sağ üste Authorize butonunu ve JWT formatını ekler
                 .components(new Components()
                         .addSecuritySchemes(securitySchemeName, new SecurityScheme()
                                 .name(securitySchemeName)

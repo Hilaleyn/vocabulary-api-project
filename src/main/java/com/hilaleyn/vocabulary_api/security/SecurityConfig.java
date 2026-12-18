@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(request -> request.requestMatchers("/api/auth/**","/swagger-ui/**","/api/users/","/error",
-                                "/swagger-ui.html","/v3/api-docs/**").permitAll()
+                                "/swagger-ui.html","/actuator/**","/v3/api-docs/**").permitAll()
                         .requestMatchers("/word-meaning/**","/word-relations/**" ,"/word-examples/**","/word/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
 
